@@ -10,6 +10,12 @@ test_that("EraCovariateSettings serialization and deserialization", {
   expect_equal(settings, settings2)
 })
 
+test_that("EraCovariateSettings validates preExposure", {
+  expect_error(
+    createEraCovariateSettings(includeEraIds = 1, preExposure = "yes")
+  )
+})
+
 test_that("AgeCovariateSettings serialization and deserialization", {
   settings <- createAgeCovariateSettings()
   settings2 <- AgeCovariateSettings$new(json = settings$toJson())

@@ -89,7 +89,7 @@ computeMdrr <- function(object,
 
   z <- qnorm(1 - alpha)
 
-  if (method == "distribution") {
+  if (method == "proportion") {
     # expression 5
     computePower <- function(p, z, r, n, alpha) {
       zbnum <- log(p) * sqrt(n * p * r * (1 - r)) - z * sqrt(p)

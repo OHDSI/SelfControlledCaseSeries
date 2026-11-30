@@ -181,7 +181,7 @@ EraCovariateSettings <- R6Class(
       checkmate::assertLogical(self$allowRegularization, len = 1, add = errorMessages)
       checkmate::assertLogical(self$profileLikelihood, len = 1, add = errorMessages)
       checkmate::assertLogical(self$exposureOfInterest, len = 1, add = errorMessages)
-      checkmate::assertLogical(self$exposureOfInterest, len = 1, add = errorMessages)
+      checkmate::assertLogical(self$preExposure, len = 1, add = errorMessages)
       checkmate::reportAssertions(collection = errorMessages)
       if (self$allowRegularization && self$profileLikelihood) {
         stop("Cannot profile the likelihood of regularized covariates")
