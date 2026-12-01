@@ -967,13 +967,21 @@ ExposuresOutcome <- R6Class(
 #' @param mdrrThreshold What is the maximum allowed minimum detectable relative risk (MDRR)?
 #' @param easeThreshold What is the maximum allowed expected absolute systematic error (EASE).
 #' @param timeTrendMaxRatio The maximum global ratio between the observed and expected count for the
-#'                          time stability diagnostic.
+#'                          time stability diagnostic. The diagnostic only fails if the ratio is
+#'                          significantly greater than this value (p <= 0.05), so a higher ratio
+#'                          can still pass.
 #' @param rareOutcomeMaxPrevalence The maximum allowed prevalence (proportion of people with the
 #'                                 outcome) allowed when restricting to first outcome only.
 #' @param eventObservationDependenceNullBounds The bounds for the null hypothesis for the incidence
 #'                                             rate ratio of the end-of-observation probe window.
+#'                                             The diagnostic only fails if the entire 95 percent
+#'                                             confidence interval is outside these bounds, so an
+#'                                             estimate outside the bounds can still pass.
 #' @param eventExposureDependenceNullBounds The bounds for the null hypothesis for the incidence
-#'                                          rate of the pre-exposure window.
+#'                                          rate ratio of the pre-exposure window. The diagnostic
+#'                                          only fails if the entire 95 percent confidence interval
+#'                                          of any pre-exposure window is outside these bounds, so
+#'                                          an estimate outside the bounds can still pass.
 #'
 #' @return
 #' An object of type `SccsDiagnosticThresholds`.
