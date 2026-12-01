@@ -62,7 +62,8 @@ specifications <- readr::read_csv(system.file(
   "resultsDataModelSpecification.csv",
   package = "SelfControlledCaseSeries"
 )) |>
-  SqlRender::snakeCaseToCamelCaseNames()
+  SqlRender::snakeCaseToCamelCaseNames() |>
+  filter(deprecated == "No")
 tables <- split(specifications, specifications$tableName)
 
 table <- tables[[1]]
