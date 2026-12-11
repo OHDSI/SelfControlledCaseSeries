@@ -155,14 +155,20 @@ fitSccsModel <- function(sccsIntervalData,
                                         profileBounds = fitSccsModelArgs$profileBounds)
         names(logLikelihoodProfiles) <- covariateIds
       }
-      if (fit$return_flag != "SUCCESS") {
+      # Separation (an estimate going to +/-infinity): Cyclops 4 holds such a covariate at its limit and names it in
+      # fit$divergentCoefficients; the fit, and the other covariates' estimates and intervals, are those of that
+      # limit. With no covariate regularized, Cyclops reports that fit as ILLCONDITIONED
+      separated <- as.numeric(fit$divergentCoefficients)
+      separatedFit <- length(separated) > 0 && fit$return_flag == "ILLCONDITIONED" &&
+        is.finite(fit$log_likelihood) && all(is.finite(coef(fit, ignoreConvergence = TRUE)))
+      if (fit$return_flag != "SUCCESS" && !separatedFit) {
         coefficients <- c(0)
         estimates <- NULL
         priorVariance <- 0
         status <- fit$return_flag
       } else {
         status <- "OK"
-        estimates <- coef(fit)
+        estimates <- coef(fit, ignoreConvergence = TRUE)
         estimates <- tibble(logRr = estimates, covariateId = as.numeric(names(estimates))) |>
           left_join(
             sccsIntervalData$covariateRef |>
@@ -204,6 +210,13 @@ fitSccsModel <- function(sccsIntervalData,
         }
         # Remove regularized estimates with logRr = 0:
         estimates <- estimates[estimates$logRr != 0 | !is.na(estimates$seLogRr) | estimates$covariateId < 1000, ]
+        # A separated covariate has no estimate and no standard error, as any effect that cannot be estimated; of its
+        # confidence interval only the bound away from its limit stands, and its log likelihood ratio stands
+        isSeparated <- estimates$covariateId %in% separated
+        estimates$logUb95[isSeparated & estimates$logRr > 0] <- NA
+        estimates$logLb95[isSeparated & estimates$logRr < 0] <- NA
+        estimates$seLogRr[isSeparated] <- NA
+        estimates$logRr[isSeparated] <- NA
         priorVariance <- fit$variance[1]
         logLikelihood <- fit$log_likelihood
       }
