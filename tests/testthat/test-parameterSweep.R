@@ -131,7 +131,8 @@ test_that("Parameter sweep", {
       }
     }
   }
-  # Each analysis should produce a unique estimate:
+  # Each analysis should produce a unique estimate (a separated covariate has none: NA):
+  coefs <- coefs[!is.na(coefs)]
   expect_equal(length(coefs), length(unique(coefs)))
 })
 
