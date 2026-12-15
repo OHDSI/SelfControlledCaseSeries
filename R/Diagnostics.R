@@ -422,7 +422,7 @@ checkEventObservationIndependenceAssumption <- function(sccsModel, nullBounds = 
   estimate <- sccsModel$estimates |>
     filter(.data$covariateId == 99) |>
     select("logRr", "logLb95", "logUb95")
-  if (length(estimate) == 0) {
+  if (nrow(estimate) == 0) {
     warning("No estimate found for the end of observation probe. ",
             "Did you set endOfObservationEraLength = 0 when calling createSccsIntervalData()?")
     return(getNaDiagnostic())
