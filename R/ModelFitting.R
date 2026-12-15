@@ -205,7 +205,8 @@ fitSccsModel <- function(sccsIntervalData,
               x = 0,
               includePenalty = TRUE
             )$value
-            estimates$llr[estimates$covariateId == param] <- fit$log_likelihood - llNull
+            # llNull is penalized, so the fit's side is too: the prior's normalizing constants then cancel
+            estimates$llr[estimates$covariateId == param] <- fit$log_likelihood + fit$log_prior - llNull
           }
         }
         # Remove regularized estimates with logRr = 0:
