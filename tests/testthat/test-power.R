@@ -2,7 +2,7 @@ library(testthat)
 
 test_that("computeMdrr supports the proportion method", {
   object <- methods::new("SccsIntervalData")
-  attr(object, "metaData") <- list(covariateStatistics = tibble::tibble(
+  attr(object, "metaData") <- list(covariateStatistics = tibble(
     covariateId = 1,
     dayCount = 10,
     observedDayCount = 100,
