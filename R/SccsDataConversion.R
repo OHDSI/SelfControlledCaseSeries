@@ -352,7 +352,7 @@ createMultiSegmentDesignMatrix <- function(x, knotsPerSegment) {
       if (rowsToFillWithNew == 0) {
         fullDesignMatrix <- designMatrix
       } else {
-        filler <- designMatrix[rep(1, rowsToFillWithNew), ]
+        filler <- designMatrix[rep(1, rowsToFillWithNew), , drop = FALSE]
         fullDesignMatrix <- rbind(filler,
                                   designMatrix)
       }
@@ -374,7 +374,7 @@ createMultiSegmentDesignMatrix <- function(x, knotsPerSegment) {
   }
   rowsToFillWithPrior <- sum(x > lastBoundary)
   if (rowsToFillWithPrior != 0) {
-    filler <- fullDesignMatrix[rep(nrow(fullDesignMatrix), rowsToFillWithPrior), ]
+    filler <- fullDesignMatrix[rep(nrow(fullDesignMatrix), rowsToFillWithPrior), , drop = FALSE]
     fullDesignMatrix <- rbind(fullDesignMatrix, filler)
   }
   return(fullDesignMatrix)
